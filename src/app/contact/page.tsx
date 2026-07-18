@@ -32,7 +32,6 @@ export default function ContactPage() {
                   <a href={`mailto:${siteConfig.email}`} className="link-underline mt-1 block">
                     {siteConfig.email}
                   </a>
-                  <span className="text-xs text-brand-grey">(pending confirmation)</span>
                 </li>
                 {siteConfig.contacts.map((contact) => (
                   <li key={contact.name}>
@@ -40,7 +39,6 @@ export default function ContactPage() {
                     <a href={`tel:${contact.phone}`} className="link-underline mt-1 block">
                       {contact.phoneDisplay}
                     </a>
-                    <span className="text-xs text-brand-grey">(pending confirmation)</span>
                   </li>
                 ))}
                 <li>

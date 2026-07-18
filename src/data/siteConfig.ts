@@ -11,13 +11,13 @@ export const siteConfig = {
 
   // PLACEHOLDER — confirm before launch.
   url: "https://www.kgroupandco.ca",
-  email: "info@kgroupandco.ca", // PLACEHOLDER
+  email: "info@k-groupltd.com",
 
-  // PLACEHOLDER — swap in real numbers before launch. Add/remove entries here
-  // and every place that lists contacts (footer, contact page) updates itself.
+  // Add/remove entries here and every place that lists contacts (footer,
+  // contact page) updates itself.
   contacts: [
-    { name: "Krish", phone: "+1 (000) 000-0000", phoneDisplay: "(000) 000-0000" },
-    { name: "Kamesha", phone: "+1 (000) 000-0000", phoneDisplay: "(000) 000-0000" },
+    { name: "Krish", phone: "+1 647-951-4707", phoneDisplay: "647-951-4707" },
+    { name: "Kamesha", phone: "+1 647-362-3306", phoneDisplay: "647-362-3306" },
   ],
   instagramUrl: "https://www.instagram.com/kgroup.ca/", // confirm handle is current
   instagramHandle: "@kgroup.ca",

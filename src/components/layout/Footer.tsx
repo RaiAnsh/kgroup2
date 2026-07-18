@@ -56,7 +56,6 @@ export function Footer() {
                 <a href={`mailto:${siteConfig.email}`} className="link-underline">
                   {siteConfig.email}
                 </a>
-                <span className="ml-2 text-xs text-brand-grey">(pending confirmation)</span>
               </li>
               {siteConfig.contacts.map((contact) => (
                 <li key={contact.name}>
@@ -64,7 +63,6 @@ export function Footer() {
                     {contact.phoneDisplay}
                   </a>
                   <span className="ml-2 text-brand-white/60">{contact.name}</span>
-                  <span className="ml-2 text-xs text-brand-grey">(pending confirmation)</span>
                 </li>
               ))}
               <li>
