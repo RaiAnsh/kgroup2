@@ -2,28 +2,29 @@
 // confirmed by the client and must be updated before launch.
 
 export const siteConfig = {
-  name: "K Group & Co Ltd",
-  legalName: "K Group & Co Ltd",
-  shortName: "K Group",
+  name: "K GROUP & CO LTD",
+  legalName: "K GROUP & CO LTD",
+  shortName: "K GROUP",
   tagline: "Renovations Defined by Detail",
   description:
-    "K Group & Co Ltd is a general renovation company serving Ontario and clients across Canada, delivering residential, commercial, and hospitality renovations built on craftsmanship and long-term client relationships.",
+    "K GROUP & CO LTD is a general renovation company serving clients across Canada, delivering residential, commercial, and hospitality renovations built on craftsmanship and long-term client relationships.",
 
   // PLACEHOLDER — confirm before launch.
   url: "https://www.kgroupandco.ca",
   email: "info@kgroupandco.ca", // PLACEHOLDER
-  phone: "+1 (000) 000-0000", // PLACEHOLDER
-  phoneDisplay: "(000) 000-0000", // PLACEHOLDER
+
+  // PLACEHOLDER — swap in real numbers before launch. Add/remove entries here
+  // and every place that lists contacts (footer, contact page) updates itself.
+  contacts: [
+    { name: "Krish", phone: "+1 (000) 000-0000", phoneDisplay: "(000) 000-0000" },
+    { name: "Kamesha", phone: "+1 (000) 000-0000", phoneDisplay: "(000) 000-0000" },
+  ],
   instagramUrl: "https://www.instagram.com/kgroup.ca/", // confirm handle is current
   instagramHandle: "@kgroup.ca",
   homeStarsUrl: "https://www.homestars.com/profile/2953430-k-group/reviews",
 
   serviceArea: {
-    primary: "Ontario",
-    primaryCities: ["Toronto", "Ottawa", "Mississauga"], // PLACEHOLDER — confirm primary service cities
-    extendedCities: ["Montreal", "Charlottetown"],
-    statement:
-      "Based in Ontario, working across the province and taking on select projects throughout Canada.",
+    statement: "Taking on residential, commercial, and hospitality projects across Canada.",
   },
 
   // Do not publish an address until the client confirms one exists to share publicly.

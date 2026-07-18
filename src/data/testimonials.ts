@@ -28,7 +28,7 @@ export const testimonials: Testimonial[] = [
     source: "HomeStars",
   },
   {
-    author: "Customer of K Group",
+    author: "Customer of K GROUP",
     project: "Kitchen, Bathroom & Outdoor Renovations",
     date: "2023-04-24",
     quote:
@@ -36,7 +36,7 @@ export const testimonials: Testimonial[] = [
     source: "HomeStars",
   },
   {
-    author: "Customer of K Group",
+    author: "Customer of K GROUP",
     project: "Bathroom Renovation",
     date: "2023-04-04",
     quote:

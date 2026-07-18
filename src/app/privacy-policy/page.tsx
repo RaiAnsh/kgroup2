@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
       <section className="py-24 sm:py-32">
         <Container size="narrow">
           <p className="border border-brand-line bg-brand-fog px-6 py-4 text-sm text-brand-graphite">
-            Placeholder — this page has not yet been reviewed or approved by K Group or legal
+            Placeholder: this page has not yet been reviewed or approved by K GROUP or legal
             counsel. Replace this content with a privacy policy that reflects how information
             submitted through the contact and quote forms is actually collected, stored, and used
             before launch.

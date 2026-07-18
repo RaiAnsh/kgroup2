@@ -58,12 +58,15 @@ export function Footer() {
                 </a>
                 <span className="ml-2 text-xs text-brand-grey">(pending confirmation)</span>
               </li>
-              <li>
-                <a href={`tel:${siteConfig.phone}`} className="link-underline">
-                  {siteConfig.phoneDisplay}
-                </a>
-                <span className="ml-2 text-xs text-brand-grey">(pending confirmation)</span>
-              </li>
+              {siteConfig.contacts.map((contact) => (
+                <li key={contact.name}>
+                  <a href={`tel:${contact.phone}`} className="link-underline">
+                    {contact.phoneDisplay}
+                  </a>
+                  <span className="ml-2 text-brand-white/60">{contact.name}</span>
+                  <span className="ml-2 text-xs text-brand-grey">(pending confirmation)</span>
+                </li>
+              ))}
               <li>
                 <a
                   href={siteConfig.socials.instagram}
@@ -76,8 +79,7 @@ export function Footer() {
               </li>
             </ul>
             <p className="mt-6 text-sm leading-relaxed text-brand-silver">
-              {siteConfig.serviceArea.statement} Serving {siteConfig.serviceArea.primary} with
-              select projects across Canada, including {siteConfig.serviceArea.extendedCities.join(" and ")}.
+              {siteConfig.serviceArea.statement}
             </p>
           </div>
         </div>

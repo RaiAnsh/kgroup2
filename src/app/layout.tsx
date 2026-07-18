@@ -22,7 +22,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Renovation Contractor Ontario & Canada`,
+    default: `${siteConfig.name} | Renovation Contractor Canada`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

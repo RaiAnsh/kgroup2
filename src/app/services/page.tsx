@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Renovation Services",
   description:
-    "Residential, commercial, and hospitality renovation services from K Group & Co Ltd, including kitchens, bathrooms, and basements, across Ontario and Canada.",
+    "Residential, commercial, and hospitality renovation services from K GROUP & CO LTD, including kitchens, bathrooms, and basements, across Canada.",
   path: "/services",
 });
 
@@ -21,7 +21,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Renovation work across every setting"
-        description="From full-scope home renovations to hospitality build-outs, K Group brings the same standard of craftsmanship, communication, and clean-site work to every project type."
+        description="From full-scope home renovations to hospitality build-outs, K GROUP brings the same standard of craftsmanship, communication, and clean-site work to every project type."
       />
 
       <section className="py-24 sm:py-32">

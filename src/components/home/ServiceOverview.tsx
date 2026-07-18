@@ -16,7 +16,7 @@ export function ServiceOverview() {
         <SectionHeading
           eyebrow="What We Do"
           title="Renovation work across every setting"
-          description="From family homes to guest-facing hospitality spaces, K Group brings the same standard of craftsmanship and communication to every project type."
+          description="From family homes to guest-facing hospitality spaces, K GROUP brings the same standard of craftsmanship and communication to every project type."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-3">

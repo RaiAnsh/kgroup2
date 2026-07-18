@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { cn } from "@/lib/cn";
+import { videoUrl, posterUrl } from "@/lib/media";
 import { projectVideos, type ProjectVideo } from "@/data/videos";
 
 const offset = ["", "sm:translate-y-8", "sm:translate-y-16", "sm:translate-y-4"];
@@ -30,7 +31,7 @@ function VideoCard({ video, onOpen }: { video: ProjectVideo; onOpen: () => void 
       type="button"
       onClick={onOpen}
       className="group relative block aspect-[9/16] w-full overflow-hidden bg-brand-charcoal text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-black"
-      aria-label={`Play video: ${video.title} — ${video.category}`}
+      aria-label={`Play video: ${video.title}, ${video.category}`}
     >
       <Image
         src={video.poster}
@@ -62,7 +63,7 @@ export function VideoGallery() {
           tone="light"
           eyebrow="Real Project Videos"
           title="Completed work, straight from the field"
-          description="Vertical clips from recent K Group projects, filmed on site."
+          description="Vertical clips from recent K GROUP projects, filmed on site."
         />
 
         <div className="mt-14 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -82,8 +83,8 @@ export function VideoGallery() {
         {active ? (
           <video
             key={active.id}
-            src={active.src}
-            poster={active.poster}
+            src={videoUrl(active.src)}
+            poster={posterUrl(active.poster)}
             className="max-h-[85vh] w-auto max-w-[90vw]"
             style={{ aspectRatio: "9 / 16" }}
             controls

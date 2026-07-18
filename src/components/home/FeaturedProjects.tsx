@@ -14,7 +14,7 @@ export function FeaturedProjects() {
           <SectionHeading
             eyebrow="Featured Work"
             title="A closer look at recent projects"
-            description="A selection of the residential and hospitality work K Group has completed across Ontario."
+            description="A selection of the residential and hospitality work K GROUP has completed across Canada."
           />
           <Button href="/portfolio" variant="secondary" className="shrink-0">
             View Full Portfolio

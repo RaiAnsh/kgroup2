@@ -1,14 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useForm } from "@formspree/react";
 import { TextField, TextAreaField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
+
+const FORMSPREE_FORM_ID = "mykrezww";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [formState, submitToFormspree] = useForm(FORMSPREE_FORM_ID);
   const [errors, setErrors] = useState<Errors>({});
+  const [honeypotTripped, setHoneypotTripped] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -16,7 +20,7 @@ export function ContactForm() {
 
     // Honeypot — bots tend to fill every field.
     if (data.get("company")) {
-      setSubmitted(true);
+      setHoneypotTripped(true);
       return;
     }
 
@@ -33,16 +37,16 @@ export function ContactForm() {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      setSubmitted(true);
+      submitToFormspree(e);
     }
   }
 
-  if (submitted) {
+  if (honeypotTripped || formState.succeeded) {
     return (
       <div className="border border-brand-line bg-brand-fog p-8">
         <h2 className="text-display-3 text-brand-black">Message received</h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-graphite">
-          Thanks for reaching out. K Group will follow up as soon as possible.
+          Thanks for reaching out. K GROUP will follow up as soon as possible.
         </p>
       </div>
     );
@@ -58,6 +62,8 @@ export function ContactForm() {
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <input type="hidden" name="_subject" value="New contact form message" />
+
       <TextField label="Name" id="contact-name" name="name" required error={errors.name} />
       <TextField
         label="Email"
@@ -69,8 +75,19 @@ export function ContactForm() {
       />
       <TextAreaField label="Message" id="contact-message" name="message" required error={errors.message} />
 
-      <ButtonEl type="submit" variant="primary" className="w-full sm:w-auto">
-        Send Message
+      {formState.errors && formState.errors.getFormErrors().length > 0 ? (
+        <p role="alert" className="text-xs text-red-700">
+          Something went wrong sending your message. Please try again, or email us directly.
+        </p>
+      ) : null}
+
+      <ButtonEl
+        type="submit"
+        variant="primary"
+        className="w-full sm:w-auto"
+        disabled={formState.submitting}
+      >
+        {formState.submitting ? "Sending..." : "Send Message"}
       </ButtonEl>
     </form>
   );

@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const reasons = [
   {
     title: "Craftsmanship first",
-    body: "Every finish is treated as visible work — the kind clients notice and mention to friends.",
+    body: "Every finish is treated as visible work, the kind clients notice and mention to friends.",
   },
   {
     title: "Clear communication",
@@ -16,7 +16,7 @@ const reasons = [
   },
   {
     title: "Built for the long term",
-    body: "Many clients return for their next project — the goal is a working relationship, not a single job.",
+    body: "Many clients return for their next project. The goal is a working relationship, not a single job.",
   },
 ];
 
@@ -25,9 +25,9 @@ export function WhyChooseUs() {
     <section className="py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Why K Group"
+          eyebrow="Why K GROUP"
           title="What clients consistently point to"
-          description="Feedback from past clients — see the full reviews below — tends to focus on the same handful of things."
+          description="Feedback from past clients, including the full reviews below, tends to focus on the same handful of things."
         />
 
         <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2">

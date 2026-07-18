@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with K Group & Co Ltd for renovation questions, project inquiries, or general contact — serving Ontario and Canada.",
+    "Get in touch with K GROUP & CO LTD for renovation questions, project inquiries, or general contact. Serving clients across Canada.",
   path: "/contact",
 });
 
@@ -34,13 +34,15 @@ export default function ContactPage() {
                   </a>
                   <span className="text-xs text-brand-grey">(pending confirmation)</span>
                 </li>
-                <li>
-                  <p className="text-eyebrow text-brand-grey">Phone</p>
-                  <a href={`tel:${siteConfig.phone}`} className="link-underline mt-1 block">
-                    {siteConfig.phoneDisplay}
-                  </a>
-                  <span className="text-xs text-brand-grey">(pending confirmation)</span>
-                </li>
+                {siteConfig.contacts.map((contact) => (
+                  <li key={contact.name}>
+                    <p className="text-eyebrow text-brand-grey">{contact.name}</p>
+                    <a href={`tel:${contact.phone}`} className="link-underline mt-1 block">
+                      {contact.phoneDisplay}
+                    </a>
+                    <span className="text-xs text-brand-grey">(pending confirmation)</span>
+                  </li>
+                ))}
                 <li>
                   <p className="text-eyebrow text-brand-grey">Instagram</p>
                   <a
@@ -54,10 +56,7 @@ export default function ContactPage() {
                 </li>
                 <li>
                   <p className="text-eyebrow text-brand-grey">Service Area</p>
-                  <p className="mt-1">
-                    {siteConfig.serviceArea.statement} Serving {siteConfig.serviceArea.primary}{" "}
-                    with select projects across Canada.
-                  </p>
+                  <p className="mt-1">{siteConfig.serviceArea.statement}</p>
                 </li>
               </ul>
             </div>

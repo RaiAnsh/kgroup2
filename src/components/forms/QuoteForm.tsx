@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useForm } from "@formspree/react";
 import { TextField, TextAreaField, SelectField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-type FormData = {
+const FORMSPREE_FORM_ID = "mykrezww";
+
+type QuoteRequest = {
   name: string;
   email: string;
   phone: string;
@@ -16,10 +19,10 @@ type FormData = {
   budget: string;
   startDate: string;
   description: string;
-  fileNames: string[];
+  files: File[];
 };
 
-const initialData: FormData = {
+const initialData: QuoteRequest = {
   name: "",
   email: "",
   phone: "",
@@ -30,14 +33,14 @@ const initialData: FormData = {
   budget: "",
   startDate: "",
   description: "",
-  fileNames: [],
+  files: [],
 };
 
 const steps = ["Contact", "Project", "Details", "Review"];
 
-type Errors = Partial<Record<keyof FormData, string>>;
+type Errors = Partial<Record<keyof QuoteRequest, string>>;
 
-function validateStep(step: number, data: FormData): Errors {
+function validateStep(step: number, data: QuoteRequest): Errors {
   const errors: Errors = {};
 
   if (step === 0) {
@@ -64,13 +67,14 @@ function validateStep(step: number, data: FormData): Errors {
 }
 
 export function QuoteForm() {
+  const [formState, submitToFormspree] = useForm(FORMSPREE_FORM_ID);
   const [step, setStep] = useState(0);
-  const [data, setData] = useState<FormData>(initialData);
+  const [data, setData] = useState<QuoteRequest>(initialData);
   const [errors, setErrors] = useState<Errors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypotTripped, setHoneypotTripped] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
-  function update<K extends keyof FormData>(key: K, value: FormData[K]) {
+  function update<K extends keyof QuoteRequest>(key: K, value: QuoteRequest[K]) {
     setData((prev) => ({ ...prev, [key]: value }));
   }
 
@@ -87,22 +91,37 @@ export function QuoteForm() {
     setStep((s) => Math.max(s - 1, 0));
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (honeypot) {
-      setSubmitted(true);
+      setHoneypotTripped(true);
       return;
     }
-    setSubmitted(true);
+
+    const payload = new FormData();
+    payload.append("_subject", `New quote request from ${data.name}`);
+    payload.append("name", data.name);
+    payload.append("email", data.email);
+    payload.append("phone", data.phone);
+    payload.append("preferredContact", data.preferredContact);
+    payload.append("projectType", data.projectType);
+    payload.append("renovationType", data.renovationType);
+    payload.append("location", data.location);
+    payload.append("budget", data.budget);
+    payload.append("startDate", data.startDate);
+    payload.append("description", data.description);
+    data.files.forEach((file) => payload.append("photos", file));
+
+    await submitToFormspree(payload);
   }
 
-  if (submitted) {
+  if (honeypotTripped || formState.succeeded) {
     return (
       <div className="border border-brand-line bg-brand-fog p-10 text-center">
         <h2 className="text-display-2 text-brand-black">Request received</h2>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-brand-graphite">
           Thanks, {data.name.split(" ")[0] || "there"}. This is a request for a consultation and
-          estimate, not a final price — K Group will follow up by {data.preferredContact.toLowerCase()}{" "}
+          estimate, not a final price. K GROUP will follow up by {data.preferredContact.toLowerCase()}{" "}
           to discuss your project in more detail.
         </p>
       </div>
@@ -291,14 +310,12 @@ export function QuoteForm() {
                 type="file"
                 multiple
                 accept="image/*"
-                onChange={(e) =>
-                  update("fileNames", Array.from(e.target.files ?? []).map((f) => f.name))
-                }
+                onChange={(e) => update("files", Array.from(e.target.files ?? []))}
                 className="w-full border border-brand-line bg-brand-white p-3 text-sm text-brand-graphite file:mr-4 file:border-0 file:bg-brand-black file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-white"
               />
-              {data.fileNames.length > 0 ? (
+              {data.files.length > 0 ? (
                 <p className="mt-2 text-xs text-brand-grey">
-                  {data.fileNames.length} file(s) selected: {data.fileNames.join(", ")}
+                  {data.files.length} file(s) selected: {data.files.map((f) => f.name).join(", ")}
                 </p>
               ) : null}
             </div>
@@ -309,7 +326,7 @@ export function QuoteForm() {
           <div>
             <p className="mb-6 border border-brand-line bg-brand-fog px-5 py-4 text-sm text-brand-graphite">
               This is a request for a consultation and estimate, not a guaranteed final price.
-              K Group will follow up to confirm project details.
+              K GROUP will follow up to confirm project details.
             </p>
             <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-t border-brand-line pt-6 sm:grid-cols-2">
               {[
@@ -336,6 +353,12 @@ export function QuoteForm() {
           </div>
         ) : null}
 
+        {step === steps.length - 1 && formState.errors && formState.errors.getFormErrors().length > 0 ? (
+          <p role="alert" className="mt-6 text-xs text-red-700">
+            Something went wrong sending your request. Please try again, or reach out directly.
+          </p>
+        ) : null}
+
         <div className="mt-10 flex items-center justify-between gap-4">
           {step > 0 ? (
             <ButtonEl type="button" variant="secondary" onClick={goBack}>
@@ -350,8 +373,8 @@ export function QuoteForm() {
               Continue
             </ButtonEl>
           ) : (
-            <ButtonEl type="submit" variant="primary">
-              Submit Request
+            <ButtonEl type="submit" variant="primary" disabled={formState.submitting}>
+              {formState.submitting ? "Sending..." : "Submit Request"}
             </ButtonEl>
           )}
         </div>

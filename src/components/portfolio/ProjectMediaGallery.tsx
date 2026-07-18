@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/ui/Lightbox";
+import { videoUrl, posterUrl } from "@/lib/media";
 import type { ProjectMedia } from "@/data/projects";
 
 function PlayGlyph() {
@@ -39,7 +40,7 @@ export function ProjectMediaGallery({
           >
             <Image
               src={item.type === "video" ? (item.poster ?? item.src) : item.src}
-              alt={`${projectName} — photo ${i + 1}`}
+              alt={`${projectName}, photo ${i + 1}`}
               fill
               sizes="(min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -65,8 +66,8 @@ export function ProjectMediaGallery({
           active.type === "video" ? (
             <video
               key={active.src}
-              src={active.src}
-              poster={active.poster}
+              src={videoUrl(active.src)}
+              poster={active.poster ? posterUrl(active.poster) : undefined}
               className="max-h-[85vh] w-auto max-w-[90vw]"
               style={{ aspectRatio: "9 / 16" }}
               controls

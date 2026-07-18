@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Portfolio",
   description:
-    "Browse residential, commercial, and hospitality renovation projects from K Group & Co Ltd across Ontario and Canada.",
+    "Browse residential, commercial, and hospitality renovation projects from K GROUP & CO LTD across Canada.",
   path: "/portfolio",
 });
 
@@ -19,7 +19,7 @@ export default function PortfolioPage() {
       <PageHero
         eyebrow="Portfolio"
         title="A record of the work"
-        description="Filter by category to see the kind of renovation work K Group takes on, from single rooms to full-scope builds."
+        description="Filter by category to see the kind of renovation work K GROUP takes on, from single rooms to full-scope builds."
       />
 
       <section className="py-24 sm:py-32">

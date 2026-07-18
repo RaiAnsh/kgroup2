@@ -22,7 +22,7 @@ export function Wordmark({
   return (
     <Link
       href="/"
-      aria-label="K Group & Co Ltd — home"
+      aria-label="K GROUP & CO LTD, home"
       className={cn("group inline-flex items-center gap-3", className)}
     >
       <Image

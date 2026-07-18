@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { videoUrl, posterUrl } from "@/lib/media";
 
 const descriptors = ["Residential", "Commercial", "Hospitality"];
 
@@ -10,8 +11,8 @@ export function Hero() {
     <section className="relative flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-brand-black">
       <video
         className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-        src="/hero-bathroom.mp4"
-        poster="/hero-poster.jpg"
+        src={videoUrl("/hero-bathroom.mp4")}
+        poster={posterUrl("/hero-poster.jpg")}
         autoPlay
         muted
         loop
@@ -45,15 +46,14 @@ export function Hero() {
           className="mb-6 h-12 w-auto sm:h-14"
         />
         <div className="mb-6">
-          <Eyebrow tone="light">Renovation Contractor &middot; Ontario &amp; Canada</Eyebrow>
+          <Eyebrow tone="light">Renovation Contractor &middot; Canada</Eyebrow>
         </div>
         <h1 className="text-display-1 max-w-3xl text-brand-white">
           Renovations Defined by Detail
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-brand-white/85 sm:text-lg">
-          K Group delivers residential, commercial, and hospitality renovations across Ontario
-          and Canada — built on clean job sites, close communication, and craftsmanship that
-          holds up.
+          K GROUP delivers residential, commercial, and hospitality renovations across Canada,
+          built on clean job sites, close communication, and craftsmanship that holds up.
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">

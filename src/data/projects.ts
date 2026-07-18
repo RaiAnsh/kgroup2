@@ -2,8 +2,9 @@
 // Instagram). Narrative fields (goals/challenges/solutions) are left out
 // wherever we don't have confirmed specifics from the client — only scope,
 // category, and materials that are directly visible in the media are
-// described. Location defaults to "Ontario" (confirmed true) since exact
-// cities weren't provided; completion dates are marked as not provided.
+// described. Location is kept at "Canada" rather than a specific city or
+// province, per the client's preference not to be tied to one place;
+// completion dates are marked as not provided.
 
 export type ProjectCategory =
   | "Residential"
@@ -42,7 +43,7 @@ export const projects: Project[] = [
   {
     slug: "kitchen-renovation",
     name: "Kitchen Renovation",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Kitchen"],
     clientType: "Homeowner",
     scope:
@@ -57,7 +58,7 @@ export const projects: Project[] = [
   {
     slug: "freestanding-tub-bathroom",
     name: "Freestanding Tub Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope:
@@ -70,7 +71,7 @@ export const projects: Project[] = [
   {
     slug: "hotel-bathroom-renovation",
     name: "Hotel Bathroom Renovation",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Hospitality", "Bathroom"],
     clientType: "Hotel Operator",
     scope: "Guest bathroom renovation completed for a hotel property.",
@@ -82,7 +83,7 @@ export const projects: Project[] = [
   {
     slug: "arched-mirror-bathroom",
     name: "Arched Mirror Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Hospitality", "Bathroom"],
     clientType: "Hospitality Client",
     scope: "Bathroom renovation with a custom vanity, arched mirror, and bold geometric floor tile.",
@@ -94,7 +95,7 @@ export const projects: Project[] = [
   {
     slug: "clover-bar-lounge",
     name: "Clover Bar & Lounge",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Commercial"],
     clientType: "Business Owner",
     scope:
@@ -113,7 +114,7 @@ export const projects: Project[] = [
   {
     slug: "hotel-room-renovation",
     name: "Hotel Room Renovation",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Hospitality"],
     clientType: "Hotel Operator",
     scope: "Guest room renovation for a hotel property, including bedroom and bathroom updates.",
@@ -123,7 +124,7 @@ export const projects: Project[] = [
   {
     slug: "bathroom-renovation-marble-vanity",
     name: "Bathroom Renovation",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope: "Bathroom renovation with a marble-look vanity countertop and updated fixtures.",
@@ -135,7 +136,7 @@ export const projects: Project[] = [
   {
     slug: "glass-shower-bathroom",
     name: "Glass Shower Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope:
@@ -147,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "marble-gold-bathroom",
     name: "Marble & Gold Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope:
@@ -159,7 +160,7 @@ export const projects: Project[] = [
   {
     slug: "custom-dark-bathroom",
     name: "Custom Dark Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope:
@@ -171,7 +172,7 @@ export const projects: Project[] = [
   {
     slug: "marble-tub-shower-bathroom",
     name: "Marble Tub & Shower Bathroom",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential", "Bathroom"],
     clientType: "Homeowner",
     scope:
@@ -183,7 +184,7 @@ export const projects: Project[] = [
   {
     slug: "custom-wall-unit",
     name: "Custom Wall Unit",
-    location: "Ontario",
+    location: "Canada",
     categories: ["Residential"],
     clientType: "Homeowner",
     scope: "Custom-built wall unit with an integrated desk, open shelving, and tall storage cabinetry.",

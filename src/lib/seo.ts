@@ -39,10 +39,7 @@ export function localBusinessJsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    areaServed: [
-      { "@type": "State", name: "Ontario" },
-      { "@type": "Country", name: "Canada" },
-    ],
+    areaServed: [{ "@type": "Country", name: "Canada" }],
     sameAs: [siteConfig.socials.instagram],
     serviceType: [
       "Residential Renovation",

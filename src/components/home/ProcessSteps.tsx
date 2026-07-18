@@ -26,7 +26,7 @@ export function ProcessSteps() {
       <Container>
         <SectionHeading
           eyebrow="Process"
-          title="What working with K Group looks like"
+          title="What working with K GROUP looks like"
           align="center"
           className="mx-auto"
         />
