@@ -8,7 +8,7 @@
 // CLOUDINARY_API_SECRET from .env.local via node's --env-file flag)
 
 import { v2 as cloudinary } from "cloudinary";
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -59,6 +59,7 @@ async function uploadFile(absPath, publicId, resourceType) {
     public_id: publicId,
     resource_type: resourceType,
     overwrite: true,
+    invalidate: true,
   });
   console.log(result.secure_url);
   return result;
@@ -67,8 +68,16 @@ async function uploadFile(absPath, publicId, resourceType) {
 async function run() {
   const uploaded = [];
 
+  // Folders and individual root files are only uploaded if still present —
+  // once you've deleted a batch from /public after confirming Cloudinary has
+  // it, re-running this script (e.g. after adding one new photo) should skip
+  // what's missing rather than crash.
   for (const { dir, type } of folders) {
     const dirPath = path.join(publicDir, dir);
+    if (!existsSync(dirPath)) {
+      console.log(`Skipping public/${dir} — folder not present.`);
+      continue;
+    }
     const files = readdirSync(dirPath).filter((f) => statSync(path.join(dirPath, f)).isFile());
 
     for (const file of files) {
@@ -82,9 +91,14 @@ async function run() {
   }
 
   for (const { file, type } of rootFiles) {
+    const absPath = path.join(publicDir, file);
+    if (!existsSync(absPath)) {
+      console.log(`Skipping ${file} — not present.`);
+      continue;
+    }
     const ext = path.extname(file);
     const base = file.slice(0, -ext.length);
-    const result = await uploadFile(path.join(publicDir, file), base, type);
+    const result = await uploadFile(absPath, base, type);
     uploaded.push({ file, url: result.secure_url });
   }
 
