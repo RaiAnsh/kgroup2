@@ -8,7 +8,7 @@ const descriptors = ["Residential", "Commercial", "Hospitality"];
 
 export function Hero() {
   return (
-    <section className="relative flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-brand-black">
+    <section className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-brand-black">
       <video
         className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
         src={videoUrl("/hero-bathroom.mp4")}

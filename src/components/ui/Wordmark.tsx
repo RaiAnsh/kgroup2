@@ -23,7 +23,7 @@ export function Wordmark({
     <Link
       href="/"
       aria-label="K GROUP & CO LTD, home"
-      className={cn("group inline-flex items-center gap-3", className)}
+      className={cn("group inline-flex items-end gap-3", className)}
     >
       <Image
         src={markSrc}
@@ -35,7 +35,7 @@ export function Wordmark({
       />
       <span
         className={cn(
-          "font-display hidden whitespace-nowrap text-sm font-medium tracking-[0.2em] sm:inline",
+          "font-display inline translate-y-[1.5px] whitespace-nowrap text-xs font-medium leading-none tracking-[0.05em] sm:text-sm",
           text,
         )}
       >
