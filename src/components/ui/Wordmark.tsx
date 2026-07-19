@@ -17,7 +17,9 @@ export function Wordmark({
   className?: string;
 }) {
   const text = tone === "dark" ? "text-brand-black" : "text-brand-white";
-  const markSrc = tone === "dark" ? "/logo-mark-transparent.png" : "/logo-mark-white.png";
+  // Always the client's actual colored mark (grey/black), not a flattened
+  // white cutout — even on dark backgrounds, per client preference.
+  const markSrc = "/logo-mark-transparent.png";
 
   return (
     <Link

@@ -38,7 +38,7 @@ export function Hero() {
 
       <Container className="relative z-10 pb-20 pt-40 sm:pb-28">
         <Image
-          src="/logo-mark-white.png"
+          src="/logo-mark-transparent.png"
           alt=""
           aria-hidden="true"
           width={687}
