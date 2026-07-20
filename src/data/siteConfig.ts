@@ -9,8 +9,7 @@ export const siteConfig = {
   description:
     "K GROUP & CO LTD is a general renovation company serving clients across Canada, delivering residential, commercial, and hospitality renovations built on craftsmanship and long-term client relationships.",
 
-  // PLACEHOLDER — confirm before launch.
-  url: "https://www.kgroupandco.ca",
+  url: "https://www.kgroupltd.ca",
   email: "info@k-groupltd.com",
 
   // Add/remove entries here and every place that lists contacts (footer,
