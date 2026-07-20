@@ -4,8 +4,9 @@ import { cn } from "@/lib/cn";
 
 /**
  * Nav/footer lockup: the real logo monogram (background-removed from the
- * client's supplied logo.png) plus a live text wordmark, so the type stays
- * sharp at small nav sizes instead of shrinking a raster wordmark.
+ * client's supplied vector logo, logo_03.pdf) plus a live text wordmark, so
+ * the type stays sharp at small nav sizes instead of shrinking a raster
+ * wordmark.
  */
 export function Wordmark({
   tone = "dark",
@@ -30,8 +31,8 @@ export function Wordmark({
       <Image
         src={markSrc}
         alt=""
-        width={687}
-        height={575}
+        width={1402}
+        height={1354}
         priority={priority}
         className="h-9 w-auto sm:h-10"
       />

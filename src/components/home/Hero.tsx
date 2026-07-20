@@ -41,8 +41,8 @@ export function Hero() {
           src="/logo-mark-transparent.png"
           alt=""
           aria-hidden="true"
-          width={687}
-          height={575}
+          width={1402}
+          height={1354}
           className="mb-6 h-12 w-auto sm:h-14"
         />
         <div className="mb-6">
