@@ -65,7 +65,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-brand-white/15 pt-6">
+        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-brand-white/15 pt-6 sm:gap-x-8">
           {descriptors.map((d) => (
             <span key={d} className="text-eyebrow text-brand-white/70">
               {d}
