@@ -7,7 +7,7 @@ export const siteConfig = {
   shortName: "K GROUP",
   tagline: "Renovations Defined by Detail",
   description:
-    "K GROUP & CO LTD is a general renovation company serving clients across Canada, delivering residential, commercial, and hospitality renovations built on craftsmanship and long-term client relationships.",
+    "K GROUP & CO LTD is a multifunctional company regarding all products for a majority of industries, delivering residential, commercial, and hospitality renovations across Canada built on craftsmanship and long-term client relationships.",
 
   url: "https://www.kgroupltd.ca",
   email: "info@k-groupltd.com",
