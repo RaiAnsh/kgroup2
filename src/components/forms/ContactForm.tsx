@@ -2,12 +2,15 @@
 
 import { useState, type FormEvent } from "react";
 import { useForm } from "@formspree/react";
-import { TextField, TextAreaField } from "@/components/ui/FormField";
+import { TextField, TextAreaField, SelectField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
+import { isValidEmail, isValidCanadianPhone } from "@/lib/validators";
 
 const FORMSPREE_FORM_ID = "mykrezww";
 
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Errors = Partial<
+  Record<"name" | "email" | "phone" | "projectType" | "renovationType" | "message", string>
+>;
 
 export function ContactForm() {
   const [formState, submitToFormspree] = useForm(FORMSPREE_FORM_ID);
@@ -26,13 +29,28 @@ export function ContactForm() {
 
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const projectType = String(data.get("projectType") ?? "").trim();
+    const renovationType = String(data.get("renovationType") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     const nextErrors: Errors = {};
 
     if (!name) nextErrors.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+    if (!email) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!isValidEmail(email)) {
       nextErrors.email = "Please enter a valid email address.";
     }
+
+    if (!phone) {
+      nextErrors.phone = "Please enter a phone number.";
+    } else if (!isValidCanadianPhone(phone)) {
+      nextErrors.phone = "Please enter a valid Canadian phone number.";
+    }
+
+    if (!projectType) nextErrors.projectType = "Please select a project type.";
+    if (!renovationType) nextErrors.renovationType = "Please select a renovation type.";
     if (!message) nextErrors.message = "Please add a short message.";
 
     setErrors(nextErrors);
@@ -73,6 +91,42 @@ export function ContactForm() {
         required
         error={errors.email}
       />
+      <TextField
+        label="Phone Number"
+        id="contact-phone"
+        name="phone"
+        type="tel"
+        placeholder="(647) 951-4707"
+        required
+        error={errors.phone}
+      />
+      <SelectField
+        label="Project Type"
+        id="contact-project-type"
+        name="projectType"
+        required
+        error={errors.projectType}
+      >
+        <option value="">Select one</option>
+        <option value="Residential">Residential</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Hospitality">Hospitality</option>
+      </SelectField>
+      <SelectField
+        label="Type of Renovation"
+        id="contact-renovation-type"
+        name="renovationType"
+        required
+        error={errors.renovationType}
+      >
+        <option value="">Select one</option>
+        <option value="Kitchen">Kitchen</option>
+        <option value="Bathroom">Bathroom</option>
+        <option value="Basement">Basement</option>
+        <option value="Full Interior Remodel">Full Interior Remodel</option>
+        <option value="Multiple Rooms">Multiple Rooms</option>
+        <option value="Other">Other</option>
+      </SelectField>
       <TextAreaField label="Message" id="contact-message" name="message" required error={errors.message} />
 
       {formState.errors && formState.errors.getFormErrors().length > 0 ? (

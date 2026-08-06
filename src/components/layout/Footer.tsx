@@ -16,7 +16,10 @@ export function Footer() {
             <p className="mt-6 text-sm leading-relaxed text-brand-silver">
               {siteConfig.description}
             </p>
-            <div className="mt-8">
+            <p className="mt-6 text-eyebrow text-brand-silver">
+              Est. {siteConfig.foundedYear}
+            </p>
+            <div className="mt-4">
               <Button href="/quote" variant="ghost">
                 Request a Quote
               </Button>

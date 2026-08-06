@@ -6,6 +6,7 @@ export const siteConfig = {
   legalName: "K GROUP & CO LTD",
   shortName: "K GROUP",
   tagline: "Renovations Defined by Detail",
+  foundedYear: 2005,
   description:
     "K GROUP & CO LTD is a multifunctional company regarding all products for a majority of industries, delivering residential, commercial, and hospitality renovations across Canada built on craftsmanship and long-term client relationships.",
 

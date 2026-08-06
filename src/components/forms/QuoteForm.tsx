@@ -5,6 +5,7 @@ import { useForm } from "@formspree/react";
 import { TextField, TextAreaField, SelectField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { isValidEmail, isValidCanadianPhone } from "@/lib/validators";
 
 const FORMSPREE_FORM_ID = "mykrezww";
 
@@ -45,10 +46,14 @@ function validateStep(step: number, data: QuoteRequest): Errors {
 
   if (step === 0) {
     if (!data.name.trim()) errors.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    if (!isValidEmail(data.email)) {
       errors.email = "Please enter a valid email address.";
     }
-    if (!data.phone.trim()) errors.phone = "Please enter a phone number.";
+    if (!data.phone.trim()) {
+      errors.phone = "Please enter a phone number.";
+    } else if (!isValidCanadianPhone(data.phone)) {
+      errors.phone = "Please enter a valid Canadian phone number.";
+    }
   }
 
   if (step === 1) {
@@ -198,6 +203,7 @@ export function QuoteForm() {
               label="Phone Number"
               id="q-phone"
               type="tel"
+              placeholder="(647) 951-4707"
               required
               value={data.phone}
               onChange={(e) => update("phone", e.target.value)}
