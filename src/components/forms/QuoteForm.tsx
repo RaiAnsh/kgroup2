@@ -5,7 +5,7 @@ import { useForm } from "@formspree/react";
 import { TextField, TextAreaField, SelectField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { isValidEmail, isValidCanadianPhone } from "@/lib/validators";
+import { isValidEmail, isValidCanadianPhone, formatPhoneInput } from "@/lib/validators";
 
 const FORMSPREE_FORM_ID = "mykrezww";
 
@@ -206,7 +206,7 @@ export function QuoteForm() {
               placeholder="(647) 951-4707"
               required
               value={data.phone}
-              onChange={(e) => update("phone", e.target.value)}
+              onChange={(e) => update("phone", formatPhoneInput(e.target.value))}
               error={errors.phone}
             />
             <SelectField

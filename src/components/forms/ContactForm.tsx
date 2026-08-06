@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useForm } from "@formspree/react";
 import { TextField, TextAreaField, SelectField } from "@/components/ui/FormField";
 import { ButtonEl } from "@/components/ui/Button";
-import { isValidEmail, isValidCanadianPhone } from "@/lib/validators";
+import { isValidEmail, isValidCanadianPhone, formatPhoneInput } from "@/lib/validators";
 
 const FORMSPREE_FORM_ID = "mykrezww";
 
@@ -99,6 +99,9 @@ export function ContactForm() {
         placeholder="(647) 951-4707"
         required
         error={errors.phone}
+        onChange={(e) => {
+          e.currentTarget.value = formatPhoneInput(e.currentTarget.value);
+        }}
       />
       <SelectField
         label="Project Type"
