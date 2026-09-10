@@ -17,7 +17,7 @@ export const siteConfig = {
   // contact page) updates itself.
   contacts: [
     { name: "Krish", phone: "+1 647-951-4707", phoneDisplay: "647-951-4707" },
-    { name: "Kamesha", phone: "+1 647-362-3306", phoneDisplay: "647-362-3306" },
+    { name: "Kamesha", phone: "+1 437-361-9757", phoneDisplay: "437-361-9757" },
   ],
   instagramUrl: "https://www.instagram.com/kgroup.ca/", // confirm handle is current
   instagramHandle: "@kgroup.ca",
