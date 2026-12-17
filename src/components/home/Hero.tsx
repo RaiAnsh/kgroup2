@@ -36,6 +36,15 @@ export function Hero() {
         className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/50"
       />
 
+      <Image
+        src="/award-canadian-choice-2027.png"
+        alt="Canadian Choice Award Finalist 2027"
+        width={1048}
+        height={995}
+        priority
+        className="absolute right-5 top-24 z-10 h-24 w-auto sm:right-10 sm:top-28 sm:h-32 lg:right-16 lg:h-36"
+      />
+
       <Container className="relative z-10 pb-20 pt-40 sm:pb-28">
         <Image
           src="/logo-mark-transparent.png"

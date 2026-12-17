@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { AwardBadge } from "@/components/home/AwardBadge";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { ServiceOverview } from "@/components/home/ServiceOverview";
@@ -21,7 +20,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AwardBadge />
       <TrustStrip />
       <FeaturedProjects />
       <ServiceOverview />
