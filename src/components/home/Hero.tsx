@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { AwardBadges } from "@/components/ui/AwardBadges";
 import { videoUrl, posterUrl } from "@/lib/media";
 
 const descriptors = ["Residential", "Commercial", "Hospitality"];
@@ -36,13 +37,9 @@ export function Hero() {
         className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/50"
       />
 
-      <Image
-        src="/award-canadian-choice-2027.png"
-        alt="Canadian Choice Award Finalist 2027"
-        width={1048}
-        height={995}
-        priority
-        className="absolute right-5 top-24 z-10 h-24 w-auto sm:right-10 sm:top-28 sm:h-32 lg:right-16 lg:h-36"
+      <AwardBadges
+        className="absolute right-5 top-24 z-10 flex-col items-center gap-1 sm:right-10 sm:top-28 lg:right-16"
+        imageClassName="h-16 sm:h-24 lg:h-28"
       />
 
       <Container className="relative z-10 pb-20 pt-40 sm:pb-28">

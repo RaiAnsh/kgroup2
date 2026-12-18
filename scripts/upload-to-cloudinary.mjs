@@ -41,6 +41,7 @@ const folders = [
 // Individual files in the /public root that the site references directly.
 const rootFiles = [
   { file: "award-canadian-choice-2027.png", type: "image" },
+  { file: "award-canadian-choice-nominee-2027.png", type: "image" },
   { file: "hero-bathroom.mp4", type: "video" },
   { file: "hero-poster.jpg", type: "image" },
   { file: "logo-mark-transparent.png", type: "image" },

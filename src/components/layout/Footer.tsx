@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Button } from "@/components/ui/Button";
+import { AwardBadges } from "@/components/ui/AwardBadges";
 import { primaryNav, footerServiceLinks, siteConfig } from "@/data/siteConfig";
 
 export function Footer() {
@@ -24,6 +25,7 @@ export function Footer() {
                 Request a Quote
               </Button>
             </div>
+            <AwardBadges className="mt-10 items-center gap-4" imageClassName="h-24" />
           </div>
 
           <div>
